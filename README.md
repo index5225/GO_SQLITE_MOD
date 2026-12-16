@@ -2,6 +2,7 @@
 
 ## 因為我們在 Store 結構體中直接暴露了標準的 sql.DB，任何引入這個模組的 Go 程式，都可以直接用標準 SQL 語法操作，或者直接傳給 sqlx 等套件使用：
 
+``` Golang
 package main
 
 import (
@@ -29,19 +30,14 @@ func main() {
 
 	fmt.Println("Go 模組初始化並寫入成功！")
 }
-
-
-
-
-
-
-
+```
 
 
 # Python 如何與它互動 (script.py)
 
 ## 你的資料庫不需要開任何 API 接口，Python 只要指向同一個 ./data/app.db 檔案就能直接讀寫資料：
 
+``` Python
 import sqlite3
 
 def run_python_task():
@@ -65,3 +61,4 @@ def run_python_task():
 
 if __name__ == "__main__":
     run_python_task()
+```
