@@ -1,0 +1,46 @@
+[項目架構]
+展示層 - 前端介面
+純 HTML + JS
+(//go:embed 打包)
+
+傳輸層 - API 串口
+Go 標準庫 net/http
+(Json Rest Api)
+
+抽象層 - 模組邊界
+GO interface
+(LogStore)
+
+資料層 - 儲存引擎
+sqlc + 純 Go
+(modernc.org/sqlite)
+
+
+
+[三步驟啟動]
+1. 先寫契約：
+在 schema.sql 定義好欄位與索引
+並用 sqlc generate 產生型別安全的 Go 程式碼
+
+2. 包成零件：
+建立 store/sqlite 實作你的 LogStore 介面
+並在 main.go 用 //go:embed 把 web/index.html 與 API 路由掛載起來
+
+3. 串接腳本與畫面
+先寫好純 js 的檢驗檢視頁面
+接著在日常跑的腳本裡加一行 curl 或 fetch 就能開始收集記錄
+
+
+
+[注意事項]
+注意避免內網被監聽
+記得改冷門端口
+
+避免工作輪調
+內置時間鎖
+
+密碼不能明文
+要加鹽並雜湊
+
+編譯時加上
+-trimpath
