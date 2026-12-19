@@ -1,0 +1,103 @@
+.LAYOUT_WRAPPER {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* 確保整個畫面撐滿視窗高度 */
+}
+
+/* 頂部導覽列 */
+.LAYOUT_TOP_NAVBAR {
+    height: 50px;
+    background: #FAF8F5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100; /* 確保導覽列在最上層 */
+}
+
+/* 桌機版隱藏漢堡按鈕 */
+.nav-toggle-btn {
+    display: none;
+    background-color: transparent;
+    color: #642100;
+    border: none;
+    cursor: pointer;
+}
+
+.LAYOUT_BODY {
+    display: flex;
+    flex: 1; /* 吃掉導覽列以外的剩餘高度，左右兩欄自動等高撐滿 */
+    position: relative;
+}
+
+.LAYOUT_LEFT_CONTENT {
+    width: 240px;
+    background: #f4f4f4;
+    padding: 16px;
+}
+
+.LAYOUT_MIDDLE_CONTENT {
+    flex: 1;
+    background: #fff;
+    padding: 16px;
+}
+
+.LAYOUT_RIGHT_CONTENT {
+    width: 280px;
+    background: #e9eef5;
+    padding: 16px;
+}
+
+/* 手機版黑底半透明遮罩（預設隱藏） */
+.mobile-overlay {
+    display: none;
+}
+
+/* [響應式設定（小於 768px）] */
+@media (max-width: 768px) {
+    /* 顯示導覽列的左右按鈕 */
+    .nav-toggle-btn {
+        display: inline-block;
+    }
+
+    /* 左右兩欄改成「固定懸浮抽屜」，預設藏在畫面外 */
+    .LAYOUT_LEFT_CONTENT,
+    .LAYOUT_RIGHT_CONTENT {
+        position: fixed;
+        top: 60px; /* 從導覽列下方開始 */
+        bottom: 0; /* 一路延伸到螢幕最底部 */
+        z-index: 90;
+        transition: transform 0.25s ease; /* 滑出動畫 */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .LAYOUT_LEFT_CONTENT {
+        left: 0;
+        transform: translateX(-100%); /* 往左藏起來 */
+    }
+
+    .LAYOUT_RIGHT_CONTENT {
+        right: 0;
+        transform: translateX(100%); /* 往右藏起來 */
+    }
+
+    /* 加上 .is-open 時滑回畫面內 */
+    .LAYOUT_LEFT_CONTENT.is-open,
+    .LAYOUT_RIGHT_CONTENT.is-open {
+        transform: translateX(0);
+    }
+
+    /* 打開抽屜時顯示半透明背景遮罩 */
+    .mobile-overlay.is-open {
+        display: block;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 80;
+    }
+}

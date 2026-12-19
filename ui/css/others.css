@@ -1,0 +1,14 @@
+/*右下角水印*/
+.WATER_MARK {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;           
+    z-index: 9999;         
+    opacity: 0.4;
+    /* 滑鼠點擊穿透浮水印，不影響下方按鈕或文字操作*/
+    pointer-events: none;   
+    user-select: none;
+    font-size: 14px;
+    color: #333333;
+    font-weight: 500;
+}

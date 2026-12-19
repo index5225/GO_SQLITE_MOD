@@ -1,0 +1,34 @@
+/* 外層：橫跨滿版，負責背景色與底線 */
+.navbar-wrapper {
+    width: 100%;
+}
+/* 內層：限制最大寬度並置中，內部嚴格五等分 */
+.navbar-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-width: 680px;   /* 擴張上限，可依需求調整 */
+    width: 100%;
+    margin: 0 auto;     /* 水平置中 */
+}
+/* 單一按鈕樣式 */
+.nav-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 46px;
+    text-decoration: none;
+    color: #52525B;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.2s;
+}
+.nav-item:hover {
+    background-color: #E4E4E7;
+    color: #642100;
+}
+/* 當前頁面狀態 */
+.nav-item.active {
+    color: #642100;
+    border-bottom-color: #642100;
+}
