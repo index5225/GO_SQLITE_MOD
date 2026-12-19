@@ -1,0 +1,48 @@
+/* Console 外框設定 */
+#console-output {
+    overflow-y: auto;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+}
+
+/* 每一條獨立的 log 項目 */
+.log-item {
+    display: flex;
+    gap: 10px;
+    margin: 3px 0;
+    padding: 8px 12px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 6px;
+    align-items: flex-start;
+    max-width: 100%;
+    /* 強制解除高度拉伸 */
+    height: auto;
+    min-height: 0;
+    flex: 0 0 auto; /* 避免在直向 Flex 容器中被拉長 */
+}
+
+.log-item:last-child {
+    border-bottom: 3px solid #ff5151;
+}
+
+.log-item:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* 時間標籤 */
+.log-time {
+    color: #858585;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* 訊息文字（保留 JSON 換行與縮排） */
+.log-text {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word; /* 建議用 break-word，英文單字不會被硬生生切斷 */
+    max-height: 200px;     /* 超過高度改用內部捲動 */
+    overflow-y: auto;
+}

@@ -1,5 +1,19 @@
 * {
     box-sizing: border-box;
+    height: 100%;
     margin: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    overflow: hidden; 
+    /* 1. 針對 Firefox */
+    scrollbar-width: none;
+    
+    /* 2. 針對舊版 Edge / IE */
+    -ms-overflow-style: none; 
+}
+
+/* 3. 針對 Chrome、Safari、新版 Edge */
+*::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
