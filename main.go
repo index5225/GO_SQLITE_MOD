@@ -241,10 +241,10 @@ func main() {
 	// 根據模式決定前端檔案來源
 	var uiHandler http.Handler
 	if *devMode {
-		log.Println("【開發模式】直接讀取本地 ./ui 資料夾（修改後重新整理網頁即可）")
+		log.Println("【開發模式】 定時自動刷新頁面")
 		uiHandler = http.FileServer(http.Dir("./ui"))
 	} else {
-		log.Println("【正式模式】使用內嵌 embed 靜態資源")
+		log.Println("【正式模式】 使用內嵌靜態資源")
 		subFS, err := fs.Sub(embeddedUI, "ui")
 		if err != nil {
 			log.Fatalf("載入內嵌前端資源失敗: %v", err)
